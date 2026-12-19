@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>English Placement Check</title>
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --surface-soft: #f9faf8;
+      --border: #e3e6e1;
+      --border-strong: #cdd3cb;
+      --text: #1f2421;
+      --muted: #5c6660;
+      --accent: #2d5a4c;
+      --accent-hover: #23473c;
+      --accent-soft: #eaf1ee;
+      --track: #e8ece8;
+      --disabled: #b7c0ba;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 720px;
+      margin: 36px auto 64px;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    header {
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 680;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.02em;
+    }
+    .intro {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Stepper / Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Panels & Cards */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 650;
+      margin: 0 0 6px 0;
+    }
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 620;
+      margin: 0 0 10px 0;
+    }
+    .sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 16px 0;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn:disabled {
+      background: var(--disabled);
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: var(--accent);
+    }
+    .btn-ghost {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: #dce8e3;
+    }
+
+    /* Grammar MCQ */
+    .q-item {
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+    .q-item:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+    .q-prompt {
+      font-weight: 560;
+      margin-bottom: 10px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt-label:hover {
+      border-color: var(--accent);
+    }
+    .opt-label:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    .opt-label input {
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    /* Reading Passage */
+    .passage {
+      background: var(--surface-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin: 12px 0 18px;
+      font-size: 0.97rem;
+    }
+    .legend {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 0 0 14px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+    .legend strong { color: var(--text); }
+
+    /* Inputs */
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+    .inline-gap {
+      display: inline-block !important;
+      width: 150px !important;
+      padding: 5px 10px !important;
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+    .notes-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+    }
+    .notes-list li {
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+    }
+    .notes-list li:first-child { border-top: none; }
+
+    /* Audio Player (Preserved Design) */
+    .audio-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .audio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .audio-title {
+      font-weight: 620;
+      font-size: 0.98rem;
+    }
+    .bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--track);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+    .status {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Bonus Reveal */
+    .bonus-toggle-wrap {
+      text-align: center;
+      margin: 14px 0;
+    }
+    .hidden { display: none; }
+
+    /* Writing */
+    .writing-area {
+      min-height: 170px;
+      resize: vertical;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+    .word-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Navigation Footer */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 12px;
+    }
+
+    /* Export / Results */
+    .summary-box {
+      width: 100%;
+      min-height: 240px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+      white-space: pre-wrap;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .copy-feedback {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+    .pill {
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.done {
+      background: var(--accent-soft);
+      border-color: #c5dad1;
+      color: var(--accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>English Placement Check</h1>
+    <p class="intro">This is not a pass/fail exam — it simply helps us see what you already know so we can build the right study plan for you. Start with the easy questions, and tell your teacher whenever something feels unfamiliar.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Test sections">
+    <button type="button" class="tab-btn active" data-tab="part1">1. Grammar</button>
+    <button type="button" class="tab-btn" data-tab="part2">2. Reading</button>
+    <button type="button" class="tab-btn" data-tab="part3">3. Listening</button>
+    <button type="button" class="tab-btn" data-tab="part4">4. Speaking</button>
+    <button type="button" class="tab-btn" data-tab="part5">5. Writing</button>
+    <button type="button" class="tab-btn" data-tab="finish">6. Finish &amp; Copy</button>
+  </nav>
+
+  <!-- PART 1: GRAMMAR & VOCABULARY -->
+  <section id="part1" class="panel active">
+    <div class="card">
+      <h2>Part 1: Grammar &amp; Vocabulary</h2>
+      <p class="sub">Choose the best word or phrase to fill each blank.</p>
+      <div id="grammar-list"></div>
+    </div>
+    <div class="nav-row">
+      <span></span>
+      <button type="button" class="btn" data-go="part2">Next: Reading &rarr;</button>
+    </div>
+  </section>
+
+  <!-- PART 2: READING -->
+  <section id="part2" class="panel">
+    <div class="card">
+      <h2>Part 2: Reading — Passage A</h2>
+      <div class="passage">
+        Samir is twenty-four years old and lives in a quiet apartment near a park. He works in a small bookstore in the city center from Monday to Friday. Every morning, he wakes up at seven o'clock, drinks black tea, and takes the train to work because the city traffic is very bad. In the evening, Samir usually cooks simple food at home, though on Fridays he meets his friends at a local restaurant. Before going to bed, he likes watching English videos with subtitles or reading short stories.
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">1. Where does Samir work?</div>
+        <input type="text" data-field="read_a1" placeholder="Type your answer..." autocomplete="off" spellcheck="false" />
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">2. How does he go to work, and why?</div>
+        <input type="text" data-field="read_a2" placeholder="Type your answer..." autocomplete="off" spellcheck="false" />
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">3. True or False: Samir eats at a restaurant almost every evening.</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="read_a3" value="True" /> True</label>
+          <label class="opt-label"><input type="radio" name="read_a3" value="False" /> False</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">4. What does he like doing before bed?</div>
+        <input type="text" data-field="read_a4" placeholder="Type your answer..." autocomplete="off" spellcheck="false" />
+      </div>
+    </div>
+
+    <div class="bonus-toggle-wrap" id="bonus-reading-wrap">
+      <button type="button" class="btn btn-ghost" id="show-bonus-reading">Show Bonus Passage B (slightly harder)</button>
+    </div>
+
+    <div class="card hidden" id="bonus-reading-card">
+      <h2>Passage B <span style="font-weight:400; color:var(--muted); font-size:0.92rem;">(Bonus — slightly harder)</span></h2>
+      <div class="passage">
+        In many big cities around the world, more people are choosing bicycles instead of cars for short daily trips. Riding a bike helps people save money on fuel and parking, and it also reduces air pollution. Cities like Amsterdam and Copenhagen have built safe bike lanes, which makes cycling popular for both students and office workers. However, in some other cities, people still avoid cycling because of bad weather or heavy traffic on main roads.
+      </div>
+
+      <div class="legend">
+        <strong>Questions 1–3:</strong> Decide if each statement is <strong>TRUE</strong>, <strong>FALSE</strong>, or <strong>NOT GIVEN</strong>.<br />
+        <strong>TRUE</strong> = the passage agrees &nbsp;&middot;&nbsp;
+        <strong>FALSE</strong> = the passage says the opposite &nbsp;&middot;&nbsp;
+        <strong>NOT GIVEN</strong> = the passage does not give this information
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">1. Riding a bicycle is usually more expensive than driving a car.</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="read_b1" value="TRUE" /> TRUE</label>
+          <label class="opt-label"><input type="radio" name="read_b1" value="FALSE" /> FALSE</label>
+          <label class="opt-label"><input type="radio" name="read_b1" value="NOT GIVEN" /> NOT GIVEN</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">2. Amsterdam has more cyclists than Copenhagen.</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="read_b2" value="TRUE" /> TRUE</label>
+          <label class="opt-label"><input type="radio" name="read_b2" value="FALSE" /> FALSE</label>
+          <label class="opt-label"><input type="radio" name="read_b2" value="NOT GIVEN" /> NOT GIVEN</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">3. Heavy traffic is one reason some people choose not to cycle.</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="read_b3" value="TRUE" /> TRUE</label>
+          <label class="opt-label"><input type="radio" name="read_b3" value="FALSE" /> FALSE</label>
+          <label class="opt-label"><input type="radio" name="read_b3" value="NOT GIVEN" /> NOT GIVEN</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">4. <em>(Short Answer — write NO MORE THAN TWO WORDS from the passage)</em><br />What have cities like Amsterdam and Copenhagen built to make cycling popular?</div>
+        <input type="text" data-field="read_b4" placeholder="Max 2 words from the passage..." autocomplete="off" spellcheck="false" />
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-secondary" data-go="part1">&larr; Grammar</button>
+      <button type="button" class="btn" data-go="part3">Next: Listening &rarr;</button>
+    </div>
+  </section>
+
+  <!-- PART 3: LISTENING -->
+  <section id="part3" class="panel">
+    <div class="card">
+      <h2>Part 3: Listening — Clip A</h2>
+      <p class="sub" id="rules-text"></p>
+
+      <div class="audio-box" data-clip-id="diagnostic_v1_part1" data-src="listening-diagnostic-test-1.wav">
+        <div class="audio-header">
+          <span class="audio-title">Recording 1 (Clip A)</span>
+          <button type="button" class="btn play-btn">Play</button>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill"></div></div>
+        <div class="status"></div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">1. Why is Murad busy on Saturday morning?</div>
+        <input type="text" data-field="list_a1" placeholder="Type your answer..." autocomplete="off" spellcheck="false" />
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">2. What time does the movie start?</div>
+        <input type="text" data-field="list_a2" placeholder="Type your answer..." autocomplete="off" spellcheck="false" />
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">3. Where will Anna and Murad meet?</div>
+        <input type="text" data-field="list_a3" placeholder="Type your answer..." autocomplete="off" spellcheck="false" />
+      </div>
+
+      <div class="q-item">
+        <div class="q-prompt">4. What should Murad remember to bring?</div>
+        <input type="text" data-field="list_a4" placeholder="Type your answer..." autocomplete="off" spellcheck="false" />
+      </div>
+    </div>
+
+    <div class="bonus-toggle-wrap" id="bonus-listening-wrap">
+      <button type="button" class="btn btn-ghost" id="show-bonus-listening">Show Bonus Clip B (Note Completion)</button>
+    </div>
+
+    <div class="card hidden" id="bonus-listening-card">
+      <h2>Clip B <span style="font-weight:400; color:var(--muted); font-size:0.92rem;">(Note Completion — ONE WORD AND/OR A NUMBER)</span></h2>
+
+      <div class="audio-box" data-clip-id="diagnostic_v1_part2" data-src="listening-diagnostic-test-2.wav">
+        <div class="audio-header">
+          <span class="audio-title">Recording 2 (Clip B)</span>
+          <button type="button" class="btn play-btn">Play</button>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill"></div></div>
+        <div class="status"></div>
+      </div>
+
+      <h3>Central Sports Club — Beginner Swimming Classes</h3>
+      <ul class="notes-list">
+        <li>Days: <strong>(1)</strong> <input type="text" class="inline-gap" data-field="list_b1" autocomplete="off" spellcheck="false" /> and Thursdays</li>
+        <li>Time: <strong>(2)</strong> <input type="text" class="inline-gap" data-field="list_b2" autocomplete="off" spellcheck="false" /> – 7:15 PM</li>
+        <li>Monthly fee: $<strong>(3)</strong> <input type="text" class="inline-gap" data-field="list_b3" autocomplete="off" spellcheck="false" /> (includes locker room &amp; towel)</li>
+        <li>Must bring: swimming cap and <strong>(4)</strong> <input type="text" class="inline-gap" data-field="list_b4" autocomplete="off" spellcheck="false" /></li>
+        <li>Registration: arrive at least <strong>(5)</strong> <input type="text" class="inline-gap" data-field="list_b5" autocomplete="off" spellcheck="false" /> minutes early with ID card</li>
+      </ul>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-secondary" data-go="part2">&larr; Reading</button>
+      <button type="button" class="btn" data-go="part4">Next: Speaking &rarr;</button>
+    </div>
+  </section>
+
+  <!-- PART 4: SPEAKING -->
+  <section id="part4" class="panel">
+    <div class="card">
+      <h2>Part 4: Speaking</h2>
+      <p class="sub" style="margin-bottom:0;">Just a short, relaxed conversation with your teacher — no preparation or typing needed! When your teacher is ready, move on to Part 5.</p>
+    </div>
+    <div class="nav-row">
+      <button type="button" class="btn btn-secondary" data-go="part3">&larr; Listening</button>
+      <button type="button" class="btn" data-go="part5">Next: Writing &rarr;</button>
+    </div>
+  </section>
+
+  <!-- PART 5: SHORT WRITING -->
+  <section id="part5" class="panel">
+    <div class="card">
+      <h2>Part 5: Short Writing</h2>
+      <p class="sub">Write <strong>5–8 sentences</strong> below (without using a translator). Choose <strong>ONE</strong> topic:</p>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+        <label class="opt-label">
+          <input type="radio" name="writing_option" value="Option A" />
+          <span><strong>Option A:</strong> Introduce yourself, describe your typical day, and say what you like doing on weekends.</span>
+        </label>
+        <label class="opt-label">
+          <input type="radio" name="writing_option" value="Option B" />
+          <span><strong>Option B:</strong> Explain why you want to learn English and how you think it will help your future.</span>
+        </label>
+      </div>
+
+      <textarea
+        id="writing-text"
+        class="writing-area"
+        data-field="writing_text"
+        placeholder="Write your 5–8 sentences here..."
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+      ></textarea>
+      <div class="word-meta">
+        <span>Spellcheck is turned off for this placement check.</span>
+        <span id="word-count">0 words</span>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-secondary" data-go="part4">&larr; Speaking</button>
+      <button type="button" class="btn" data-go="finish">Finish &amp; Copy Answers &rarr;</button>
+    </div>
+  </section>
+
+  <!-- PART 6: FINISH & COPY -->
+  <section id="finish" class="panel">
+    <div class="card">
+      <h2>Finish &amp; Send to Teacher</h2>
+      <p class="sub">Click <strong>Copy All Answers</strong> below and paste them into our chat (or download the <code>.txt</code> file and send it).</p>
+
+      <div class="stat-pills" id="completion-pills"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn" id="copy-btn">Copy All Answers</button>
+        <button type="button" class="btn btn-secondary" id="download-btn">Download .txt</button>
+        <span class="copy-feedback" id="copy-feedback"></span>
+      </div>
+
+      <textarea id="results-preview" class="summary-box" readonly aria-label="Formatted answers preview"></textarea>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-secondary" data-go="part5">&larr; Writing</button>
+      <span></span>
+    </div>
+  </section>
+
+  <script>
+    const MAX_PLAYS = 2; // Change to 1 for a single listen
+    const STATE_KEY = 'diagnostic_v1_answers';
+
+    // Teacher helper: open index.html?reset=1 to clear saved answers and play counts during local testing
+    if (new URLSearchParams(window.location.search).get('reset') === '1') {
+      try {
+        localStorage.removeItem(STATE_KEY);
+        localStorage.removeItem('listening_plays_diagnostic_v1_part1');
+        localStorage.removeItem('listening_plays_diagnostic_v1_part2');
+      } catch {}
+    }
+
+    // --- 1. Render Grammar Questions (zero answer keys stored here) ---
+    const grammarQuestions = [
+      { id: 'g1',  prompt: '1. My brother ___ a student.', options: ['a) am', 'b) is', 'c) are', 'd) be'] },
+      { id: 'g2',  prompt: '2. She ___ to work by bus every day.', options: ['a) go', 'b) going', 'c) goes', 'd) went'] },
+      { id: 'g3',  prompt: '3. He ___ coffee.', options: ["a) don't like", 'b) not likes', "c) doesn't like", "d) isn't like"] },
+      { id: 'g4',  prompt: '4. I want to buy ___ umbrella.', options: ['a) a', 'b) an', 'c) — (no word)', 'd) many'] },
+      { id: 'g5',  prompt: '5. Yesterday we ___ to a great café.', options: ['a) go', 'b) goed', 'c) goes', 'd) went'] },
+      { id: 'g6',  prompt: '6. Look! I ___ an interesting book right now.', options: ['a) read', 'b) am reading', 'c) reads', 'd) reading'] },
+      { id: 'g7',  prompt: "7. There isn't ___ information on this website.", options: ['a) many', 'b) a', 'c) much', 'd) some'] },
+      { id: 'g8',  prompt: '8. This phone is ___ than my old one.', options: ['a) gooder', 'b) more good', 'c) best', 'd) better'] },
+      { id: 'g9',  prompt: '9. I ___ in this city for five years.', options: ['a) live', 'b) am living', 'c) have lived', 'd) lived'] },
+      { id: 'g10', prompt: '10. If I had enough money, I ___ a new laptop.', options: ['a) buy', 'b) will buy', 'c) would buy', 'd) bought'] },
+      { id: 'g11', prompt: '11. It is difficult to ___ a good decision quickly.', options: ['a) do', 'b) make', 'c) give', 'd) put'] },
+      { id: 'g12', prompt: '12. That old bridge ___ in 1920.', options: ['a) built', 'b) has built', 'c) was built', 'd) is building'] }
+    ];
+
+    const grammarListEl = document.getElementById('grammar-list');
+    grammarQuestions.forEach((q) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'q-item';
+      wrap.innerHTML = `<div class="q-prompt">${q.prompt}</div><div class="options-grid"></div>`;
+      const grid = wrap.querySelector('.options-grid');
+      q.options.forEach((opt) => {
+        const label = document.createElement('label');
+        label.className = 'opt-label';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = q.id;
+        input.value = opt;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(' ' + opt));
+        grid.appendChild(label);
+      });
+      grammarListEl.appendChild(wrap);
+    });
+
+    // --- 2. State Persistence ---
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {};
+      } catch {
+        return {};
+      }
+    }
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function restoreInputs() {
+      document.querySelectorAll('[data-field]').forEach((el) => {
+        const key = el.dataset.field;
+        if (state[key] !== undefined) el.value = state[key];
+      });
+      document.querySelectorAll('input[type="radio"]').forEach((el) => {
+        if (state[el.name] === el.value) el.checked = true;
+      });
+      if (state._showBonusReading) showBonusReading();
+      if (state._showBonusListening) showBonusListening();
+      updateWordCount();
+    }
+
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.dataset && el.dataset.field) {
+        state[el.dataset.field] = el.value;
+        saveState();
+        if (el.id === 'writing-text') updateWordCount();
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const el = e.target;
+      if (el.type === 'radio') {
+        state[el.name] = el.value;
+        saveState();
+      }
+    });
+
+    // --- 3. Tabs & Navigation ---
+    function openTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.panel').forEach((p) => {
+        p.classList.toggle('active', p.id === tabId);
+      });
+      if (tabId === 'finish') refreshResultsPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openTab(btn.dataset.tab));
+    });
+    document.querySelectorAll('[data-go]').forEach((btn) => {
+      btn.addEventListener('click', () => openTab(btn.dataset.go));
+    });
+
+    // --- 4. Bonus Section Toggles ---
+    function showBonusReading() {
+      document.getElementById('bonus-reading-card').classList.remove('hidden');
+      document.getElementById('bonus-reading-wrap').classList.add('hidden');
+      state._showBonusReading = true;
+      saveState();
+    }
+    function showBonusListening() {
+      document.getElementById('bonus-listening-card').classList.remove('hidden');
+      document.getElementById('bonus-listening-wrap').classList.add('hidden');
+      state._showBonusListening = true;
+      saveState();
+    }
+    document.getElementById('show-bonus-reading').addEventListener('click', showBonusReading);
+    document.getElementById('show-bonus-listening').addEventListener('click', showBonusListening);
+
+    // --- 5. Writing Word Count ---
+    function countWords(text) {
+      const trimmed = (text || '').trim();
+      return trimmed ? trimmed.split(/\s+/).length : 0;
+    }
+    function updateWordCount() {
+      const n = countWords(document.getElementById('writing-text').value);
+      document.getElementById('word-count').textContent = `${n} ${n === 1 ? 'word' : 'words'}`;
+    }
+
+    // --- 6. Audio Players (Exact Play-Limit Logic) ---
+    const rulesEl = document.getElementById('rules-text');
+    rulesEl.textContent = `Each recording can be played up to ${MAX_PLAYS} ${MAX_PLAYS === 1 ? 'time' : 'times'}. Once started, it plays straight through without pausing or rewinding.`;
+
+    function readPlays(key) {
+      try {
+        const value = parseInt(localStorage.getItem(key) || '0', 10);
+        return Number.isNaN(value) || value < 0 ? 0 : value;
+      } catch {
+        return 0;
+      }
+    }
+
+    function savePlays(key, count) {
+      try {
+        localStorage.setItem(key, String(count));
+      } catch {}
+    }
+
+    let activeAudio = null;
+
+    document.querySelectorAll('.audio-box').forEach((box) => {
+      const id = box.dataset.clipId;
+      const src = box.dataset.src;
+      const btn = box.querySelector('.play-btn');
+      const fill = box.querySelector('.bar-fill');
+      const status = box.querySelector('.status');
+      const storageKey = 'listening_plays_' + id;
+
+      const audio = new Audio(src);
+      audio.preload = 'metadata';
+
+      let playsUsed = readPlays(storageKey);
+      let isPlaying = false;
+      let countedAttempt = false;
+
+      function rollbackAttempt() {
+        if (countedAttempt) {
+          playsUsed = Math.max(0, playsUsed - 1);
+          savePlays(storageKey, playsUsed);
+          countedAttempt = false;
+        }
+        isPlaying = false;
+        if (activeAudio === audio) activeAudio = null;
+      }
+
+      function updateUI(message) {
+        const remaining = Math.max(0, MAX_PLAYS - playsUsed);
+        if (message) {
+          status.textContent = message;
+          btn.disabled = isPlaying || remaining === 0;
+          if (!isPlaying) btn.textContent = remaining > 0 ? 'Play' : 'Limit Reached';
+          return;
+        }
+        if (isPlaying) {
+          btn.disabled = true;
+          btn.textContent = 'Playing...';
+          status.textContent = `Plays remaining after this listen: ${remaining}`;
+        } else if (remaining > 0) {
+          btn.disabled = false;
+          btn.textContent = 'Play';
+          status.textContent = `Plays remaining: ${remaining} of ${MAX_PLAYS}`;
+        } else {
+          btn.disabled = true;
+          btn.textContent = 'Limit Reached';
+          status.textContent = `0 of ${MAX_PLAYS} plays remaining.`;
+        }
+      }
+
+      audio.addEventListener('timeupdate', () => {
+        if (audio.duration) {
+          fill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+        }
+      });
+
+      audio.addEventListener('playing', () => updateUI());
+
+      audio.addEventListener('ended', () => {
+        countedAttempt = false;
+        isPlaying = false;
+        if (activeAudio === audio) activeAudio = null;
+        fill.style.width = '100%';
+        updateUI();
+      });
+
+      audio.addEventListener('error', () => {
+        if (isPlaying) rollbackAttempt();
+        updateUI('Audio failed to load. Check the filename and extension.');
+      });
+
+      btn.addEventListener('click', () => {
+        if (isPlaying || playsUsed >= MAX_PLAYS) return;
+        if (activeAudio && activeAudio !== audio) {
+          status.textContent = 'Wait for the other recording to finish first.';
+          return;
+        }
+        isPlaying = true;
+        countedAttempt = true;
+        activeAudio = audio;
+        playsUsed += 1;
+        savePlays(storageKey, playsUsed);
+        fill.style.width = '0%';
+        btn.disabled = true;
+        btn.textContent = 'Loading...';
+        status.textContent = 'Starting audio...';
+
+        if (audio.readyState > 0) audio.currentTime = 0;
+        audio.play().catch(() => {
+          rollbackAttempt();
+          updateUI('Playback was blocked or interrupted. Click Play again.');
+        });
+      });
+
+      updateUI();
+    });
+
+    // --- 7. Clean Export Formatter ---
+    function val(key) {
+      const v = (state[key] || '').trim();
+      return v || '(no answer)';
+    }
+
+    function buildResultsText() {
+      const now = new Date();
+      const stamp = now.toISOString().slice(0, 16).replace('T', ' ');
+      const clip1Plays = readPlays('listening_plays_diagnostic_v1_part1');
+      const clip2Plays = readPlays('listening_plays_diagnostic_v1_part2');
+      const writingText = (state.writing_text || '').trim();
+      const words = countWords(writingText);
+
+      const lines = [
+        '=== ENGLISH PLACEMENT CHECK (D001) ===',
+        `Submitted: ${stamp}`,
+        '',
+        '[Part 1: Grammar & Vocabulary]',
+        ...grammarQuestions.map((q, idx) => `${idx + 1}. ${val(q.id)}`),
+        '',
+        '[Part 2: Reading — Passage A]',
+        `1. ${val('read_a1')}`,
+        `2. ${val('read_a2')}`,
+        `3. ${val('read_a3')}`,
+        `4. ${val('read_a4')}`
+      ];
+
+      const hasBonusReading = state._showBonusReading || state.read_b1 || state.read_b2 || state.read_b3 || state.read_b4;
+      if (hasBonusReading) {
+        lines.push(
+          '',
+          '[Part 2: Reading — Passage B (Bonus)]',
+          `1. ${val('read_b1')}`,
+          `2. ${val('read_b2')}`,
+          `3. ${val('read_b3')}`,
+          `4. ${val('read_b4')}`
+        );
+      } else {
+        lines.push('', '[Part 2: Reading — Passage B (Bonus)]', '(skipped)');
+      }
+
+      lines.push(
+        '',
+        `[Part 3: Listening — Clip A] (audio plays used: ${clip1Plays}/${MAX_PLAYS})`,
+        `1. ${val('list_a1')}`,
+        `2. ${val('list_a2')}`,
+        `3. ${val('list_a3')}`,
+        `4. ${val('list_a4')}`
+      );
+
+      const hasBonusListening = state._showBonusListening || clip2Plays > 0 || state.list_b1 || state.list_b2 || state.list_b3 || state.list_b4 || state.list_b5;
+      if (hasBonusListening) {
+        lines.push(
+          '',
+          `[Part 3: Listening — Clip B (Bonus)] (audio plays used: ${clip2Plays}/${MAX_PLAYS})`,
+          `1. ${val('list_b1')}`,
+          `2. ${val('list_b2')}`,
+          `3. ${val('list_b3')}`,
+          `4. ${val('list_b4')}`,
+          `5. ${val('list_b5')}`
+        );
+      } else {
+        lines.push('', '[Part 3: Listening — Clip B (Bonus)]', '(skipped)');
+      }
+
+      lines.push(
+        '',
+        '[Part 5: Short Writing]',
+        `Topic: ${val('writing_option')}`,
+        `Word count: ${words}`,
+        'Text:',
+        writingText || '(no answer)'
+      );
+
+      return lines.join('\n');
+    }
+
+    function refreshResultsPreview() {
+      const gDone = grammarQuestions.filter((q) => state[q.id]).length;
+      const rADone = ['read_a1', 'read_a2', 'read_a3', 'read_a4'].filter((k) => (state[k] || '').trim()).length;
+      const lADone = ['list_a1', 'list_a2', 'list_a3', 'list_a4'].filter((k) => (state[k] || '').trim()).length;
+      const wWords = countWords(state.writing_text || '');
+
+      const pillsEl = document.getElementById('completion-pills');
+      pillsEl.innerHTML = [
+        `<span class="pill ${gDone === 12 ? 'done' : ''}">Grammar: ${gDone}/12</span>`,
+        `<span class="pill ${rADone === 4 ? 'done' : ''}">Reading A: ${rADone}/4</span>`,
+        `<span class="pill ${lADone === 4 ? 'done' : ''}">Listening A: ${lADone}/4</span>`,
+        `<span class="pill ${wWords > 0 ? 'done' : ''}">Writing: ${wWords} words</span>`
+      ].join('');
+
+      document.getElementById('results-preview').value = buildResultsText();
+    }
+
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      const text = buildResultsText();
+      const feedback = document.getElementById('copy-feedback');
+      try {
+        await navigator.clipboard.writeText(text);
+        feedback.textContent = 'Copied! Now paste it into the chat.';
+      } catch {
+        const box = document.getElementById('results-preview');
+        box.focus();
+        box.select();
+        document.execCommand('copy');
+        feedback.textContent = 'Copied! Now paste it into the chat.';
+      }
+      setTimeout(() => { feedback.textContent = ''; }, 4000);
+    });
+
+    document.getElementById('download-btn').addEventListener('click', () => {
+      const text = buildResultsText();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `placement-answers-${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    restoreInputs();
+  </script>
+</body>
+</html>
