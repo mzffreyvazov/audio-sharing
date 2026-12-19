@@ -273,13 +273,6 @@
       margin-top: 8px;
     }
 
-    /* Bonus Reveal */
-    .bonus-toggle-wrap {
-      text-align: center;
-      margin: 14px 0;
-    }
-    .hidden { display: none; }
-
     /* Writing */
     .writing-area {
       min-height: 170px;
@@ -413,12 +406,8 @@
       </div>
     </div>
 
-    <div class="bonus-toggle-wrap" id="bonus-reading-wrap">
-      <button type="button" class="btn btn-ghost" id="show-bonus-reading">Show Bonus Passage B (slightly harder)</button>
-    </div>
-
-    <div class="card hidden" id="bonus-reading-card">
-      <h2>Passage B <span style="font-weight:400; color:var(--muted); font-size:0.92rem;">(Bonus — slightly harder)</span></h2>
+    <div class="card" id="reading-b-card">
+      <h2>Part 2: Reading — Passage B</h2>
       <div class="passage">
         In many big cities around the world, more people are choosing bicycles instead of cars for short daily trips. Riding a bike helps people save money on fuel and parking, and it also reduces air pollution. Cities like Amsterdam and Copenhagen have built safe bike lanes, which makes cycling popular for both students and office workers. However, in some other cities, people still avoid cycling because of bad weather or heavy traffic on main roads.
       </div>
@@ -505,12 +494,9 @@
       </div>
     </div>
 
-    <div class="bonus-toggle-wrap" id="bonus-listening-wrap">
-      <button type="button" class="btn btn-ghost" id="show-bonus-listening">Show Bonus Clip B (Note Completion)</button>
-    </div>
-
-    <div class="card hidden" id="bonus-listening-card">
-      <h2>Clip B <span style="font-weight:400; color:var(--muted); font-size:0.92rem;">(Note Completion — ONE WORD AND/OR A NUMBER)</span></h2>
+    <div class="card" id="listening-b-card">
+      <h2>Part 3: Listening — Clip B</h2>
+      <p class="sub">Note Completion — write ONE WORD AND/OR A NUMBER for each gap.</p>
 
       <div class="audio-box" data-clip-id="diagnostic_v1_part2" data-src="listening-diagnostic-test-2.wav">
         <div class="audio-header">
@@ -684,8 +670,6 @@
       document.querySelectorAll('input[type="radio"]').forEach((el) => {
         if (state[el.name] === el.value) el.checked = true;
       });
-      if (state._showBonusReading) showBonusReading();
-      if (state._showBonusListening) showBonusListening();
       updateWordCount();
     }
 
@@ -725,23 +709,7 @@
       btn.addEventListener('click', () => openTab(btn.dataset.go));
     });
 
-    // --- 4. Bonus Section Toggles ---
-    function showBonusReading() {
-      document.getElementById('bonus-reading-card').classList.remove('hidden');
-      document.getElementById('bonus-reading-wrap').classList.add('hidden');
-      state._showBonusReading = true;
-      saveState();
-    }
-    function showBonusListening() {
-      document.getElementById('bonus-listening-card').classList.remove('hidden');
-      document.getElementById('bonus-listening-wrap').classList.add('hidden');
-      state._showBonusListening = true;
-      saveState();
-    }
-    document.getElementById('show-bonus-reading').addEventListener('click', showBonusReading);
-    document.getElementById('show-bonus-listening').addEventListener('click', showBonusListening);
-
-    // --- 5. Writing Word Count ---
+    // --- 4. Writing Word Count ---
     function countWords(text) {
       const trimmed = (text || '').trim();
       return trimmed ? trimmed.split(/\s+/).length : 0;
@@ -892,70 +860,48 @@
         `1. ${val('read_a1')}`,
         `2. ${val('read_a2')}`,
         `3. ${val('read_a3')}`,
-        `4. ${val('read_a4')}`
-      ];
-
-      const hasBonusReading = state._showBonusReading || state.read_b1 || state.read_b2 || state.read_b3 || state.read_b4;
-      if (hasBonusReading) {
-        lines.push(
-          '',
-          '[Part 2: Reading — Passage B (Bonus)]',
-          `1. ${val('read_b1')}`,
-          `2. ${val('read_b2')}`,
-          `3. ${val('read_b3')}`,
-          `4. ${val('read_b4')}`
-        );
-      } else {
-        lines.push('', '[Part 2: Reading — Passage B (Bonus)]', '(skipped)');
-      }
-
-      lines.push(
+        `4. ${val('read_a4')}`,
+        '',
+        '[Part 2: Reading — Passage B]',
+        `1. ${val('read_b1')}`,
+        `2. ${val('read_b2')}`,
+        `3. ${val('read_b3')}`,
+        `4. ${val('read_b4')}`,
         '',
         `[Part 3: Listening — Clip A] (audio plays used: ${clip1Plays}/${MAX_PLAYS})`,
         `1. ${val('list_a1')}`,
         `2. ${val('list_a2')}`,
         `3. ${val('list_a3')}`,
-        `4. ${val('list_a4')}`
-      );
-
-      const hasBonusListening = state._showBonusListening || clip2Plays > 0 || state.list_b1 || state.list_b2 || state.list_b3 || state.list_b4 || state.list_b5;
-      if (hasBonusListening) {
-        lines.push(
-          '',
-          `[Part 3: Listening — Clip B (Bonus)] (audio plays used: ${clip2Plays}/${MAX_PLAYS})`,
-          `1. ${val('list_b1')}`,
-          `2. ${val('list_b2')}`,
-          `3. ${val('list_b3')}`,
-          `4. ${val('list_b4')}`,
-          `5. ${val('list_b5')}`
-        );
-      } else {
-        lines.push('', '[Part 3: Listening — Clip B (Bonus)]', '(skipped)');
-      }
-
-      lines.push(
+        `4. ${val('list_a4')}`,
+        '',
+        `[Part 3: Listening — Clip B] (audio plays used: ${clip2Plays}/${MAX_PLAYS})`,
+        `1. ${val('list_b1')}`,
+        `2. ${val('list_b2')}`,
+        `3. ${val('list_b3')}`,
+        `4. ${val('list_b4')}`,
+        `5. ${val('list_b5')}`,
         '',
         '[Part 5: Short Writing]',
         `Topic: ${val('writing_option')}`,
         `Word count: ${words}`,
         'Text:',
         writingText || '(no answer)'
-      );
+      ];
 
       return lines.join('\n');
     }
 
     function refreshResultsPreview() {
       const gDone = grammarQuestions.filter((q) => state[q.id]).length;
-      const rADone = ['read_a1', 'read_a2', 'read_a3', 'read_a4'].filter((k) => (state[k] || '').trim()).length;
-      const lADone = ['list_a1', 'list_a2', 'list_a3', 'list_a4'].filter((k) => (state[k] || '').trim()).length;
+      const rDone = ['read_a1', 'read_a2', 'read_a3', 'read_a4', 'read_b1', 'read_b2', 'read_b3', 'read_b4'].filter((k) => (state[k] || '').trim()).length;
+      const lDone = ['list_a1', 'list_a2', 'list_a3', 'list_a4', 'list_b1', 'list_b2', 'list_b3', 'list_b4', 'list_b5'].filter((k) => (state[k] || '').trim()).length;
       const wWords = countWords(state.writing_text || '');
 
       const pillsEl = document.getElementById('completion-pills');
       pillsEl.innerHTML = [
         `<span class="pill ${gDone === 12 ? 'done' : ''}">Grammar: ${gDone}/12</span>`,
-        `<span class="pill ${rADone === 4 ? 'done' : ''}">Reading A: ${rADone}/4</span>`,
-        `<span class="pill ${lADone === 4 ? 'done' : ''}">Listening A: ${lADone}/4</span>`,
+        `<span class="pill ${rDone === 8 ? 'done' : ''}">Reading: ${rDone}/8</span>`,
+        `<span class="pill ${lDone === 9 ? 'done' : ''}">Listening: ${lDone}/9</span>`,
         `<span class="pill ${wWords > 0 ? 'done' : ''}">Writing: ${wWords} words</span>`
       ].join('');
 
