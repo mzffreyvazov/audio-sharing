@@ -356,9 +356,8 @@
     <button type="button" class="tab-btn active" data-tab="part1">1. Grammar</button>
     <button type="button" class="tab-btn" data-tab="part2">2. Reading</button>
     <button type="button" class="tab-btn" data-tab="part3">3. Listening</button>
-    <button type="button" class="tab-btn" data-tab="part4">4. Speaking</button>
-    <button type="button" class="tab-btn" data-tab="part5">5. Writing</button>
-    <button type="button" class="tab-btn" data-tab="finish">6. Finish &amp; Copy</button>
+    <button type="button" class="tab-btn" data-tab="part4">4. Writing</button>
+    <button type="button" class="tab-btn" data-tab="finish">5. Finish &amp; Copy</button>
   </nav>
 
   <!-- PART 1: GRAMMAR & VOCABULARY -->
@@ -519,26 +518,14 @@
 
     <div class="nav-row">
       <button type="button" class="btn btn-secondary" data-go="part2">&larr; Reading</button>
-      <button type="button" class="btn" data-go="part4">Next: Speaking &rarr;</button>
+      <button type="button" class="btn" data-go="part4">Next: Writing &rarr;</button>
     </div>
   </section>
 
-  <!-- PART 4: SPEAKING -->
+  <!-- PART 4: SHORT WRITING -->
   <section id="part4" class="panel">
     <div class="card">
-      <h2>Part 4: Speaking</h2>
-      <p class="sub" style="margin-bottom:0;">Just a short, relaxed conversation with your teacher — no preparation or typing needed! When your teacher is ready, move on to Part 5.</p>
-    </div>
-    <div class="nav-row">
-      <button type="button" class="btn btn-secondary" data-go="part3">&larr; Listening</button>
-      <button type="button" class="btn" data-go="part5">Next: Writing &rarr;</button>
-    </div>
-  </section>
-
-  <!-- PART 5: SHORT WRITING -->
-  <section id="part5" class="panel">
-    <div class="card">
-      <h2>Part 5: Short Writing</h2>
+      <h2>Part 4: Short Writing</h2>
       <p class="sub">Write <strong>5–8 sentences</strong> below (without using a translator). Choose <strong>ONE</strong> topic:</p>
 
       <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
@@ -569,16 +556,16 @@
     </div>
 
     <div class="nav-row">
-      <button type="button" class="btn btn-secondary" data-go="part4">&larr; Speaking</button>
+      <button type="button" class="btn btn-secondary" data-go="part3">&larr; Listening</button>
       <button type="button" class="btn" data-go="finish">Finish &amp; Copy Answers &rarr;</button>
     </div>
   </section>
 
-  <!-- PART 6: FINISH & COPY -->
+  <!-- PART 5: FINISH & COPY -->
   <section id="finish" class="panel">
     <div class="card">
       <h2>Finish &amp; Send to Teacher</h2>
-      <p class="sub">Click <strong>Copy All Answers</strong> below and paste them into our chat (or download the <code>.txt</code> file and send it).</p>
+      <p class="sub">Click <strong>Copy All Answers</strong> below and paste them into our chat (or download the <code>.txt</code> file and send it). After that, you can close this page and we'll finish with a short, relaxed <strong>Speaking</strong> chat!</p>
 
       <div class="stat-pills" id="completion-pills"></div>
 
@@ -592,7 +579,7 @@
     </div>
 
     <div class="nav-row">
-      <button type="button" class="btn btn-secondary" data-go="part5">&larr; Writing</button>
+      <button type="button" class="btn btn-secondary" data-go="part4">&larr; Writing</button>
       <span></span>
     </div>
   </section>
@@ -881,7 +868,7 @@
         `4. ${val('list_b4')}`,
         `5. ${val('list_b5')}`,
         '',
-        '[Part 5: Short Writing]',
+        '[Part 4: Short Writing]',
         `Topic: ${val('writing_option')}`,
         `Word count: ${words}`,
         'Text:',
