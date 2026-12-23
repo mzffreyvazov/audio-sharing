@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L002 Listening — Central Youth Club</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5c6878;
+      --border: #dce3ee;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --ok: #15803d;
+      --ok-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .notice {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      color: var(--warn);
+      font-size: 13px;
+    }
+
+    /* Audio Player */
+    .player-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .player-title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .plays-pill {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .plays-pill.done {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .play-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .play-btn:hover:not(:disabled) { background: var(--accent-dark); }
+    .play-btn:active:not(:disabled) { transform: scale(0.99); }
+    .play-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s linear;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .audio-error {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 13px;
+    }
+
+    /* Questions */
+    h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .rule-note {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .q-item {
+      padding: 12px 0;
+      border-top: 1px solid #eef2f7;
+    }
+
+    .q-item:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .q-label {
+      display: block;
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prefix, .suffix {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 120px;
+      padding: 11px 12px;
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fcfdff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--ok);
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #166534; }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: #f8fafc; }
+
+    .status-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .preview-box {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .preview-box textarea {
+      width: 100%;
+      min-height: 155px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--text);
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="badge">L002 · Listening Practice</div>
+      <h1>Central Youth Club — Weekend Club</h1>
+      <p class="subtitle">Read all 6 questions first, then listen carefully and fill in the blanks.</p>
+      <div class="notice">
+        Open this page in <strong>Chrome or Safari</strong> (not inside Telegram). You have <strong>2 plays maximum</strong> — no pause or rewind once started.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="player-header">
+        <div class="player-title">Listening Clip</div>
+        <div class="plays-pill" id="playsPill">Plays used: 0 / 2</div>
+      </div>
+
+      <audio id="clipAudio" preload="metadata">
+        <source src="./audio/L002-club-listening.mp3" type="audio/mpeg" />
+        <source src="./audio/L002-club-listening.wav" type="audio/wav" />
+        <source src="./L002-club-listening.mp3" type="audio/mpeg" />
+        <source src="./L002-club-listening.wav" type="audio/wav" />
+      </audio>
+
+      <button type="button" class="play-btn" id="playBtn">▶ Play Audio (2 plays left)</button>
+
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span id="durationTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="audio-error" id="audioError">
+        Audio file could not be loaded. Make sure <code>audio/L002-club-listening.mp3</code> (or <code>.wav</code>) is uploaded to the repository.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Note Completion</h2>
+      <p class="rule-note">Write <strong>ONE WORD AND/OR A NUMBER</strong> for each gap.</p>
+
+      <div class="q-item">
+        <label class="q-label" for="q1">1. Minimum age for the senior group:</label>
+        <div class="input-row">
+          <input id="q1" type="text" placeholder="Type answer..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="q-item">
+        <label class="q-label" for="q2">2. Club day this month:</label>
+        <div class="input-row">
+          <input id="q2" type="text" placeholder="Type answer..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="q-item">
+        <label class="q-label" for="q3">3. English conversation start time:</label>
+        <div class="input-row">
+          <input id="q3" type="text" placeholder="e.g. 4:30" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="q-item">
+        <label class="q-label" for="q4">4. Monthly price for school students:</label>
+        <div class="input-row">
+          <span class="prefix">$</span>
+          <input id="q4" type="text" placeholder="Number..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="q-item">
+        <label class="q-label" for="q5a">5. Two things to bring:</label>
+        <div class="input-row">
+          <span class="prefix">a</span>
+          <input id="q5a" type="text" placeholder="First item..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+          <span class="prefix">and sports</span>
+          <input id="q5b" type="text" placeholder="Second item..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="q-item">
+        <label class="q-label" for="q6">6. Registration room number:</label>
+        <div class="input-row">
+          <span class="prefix">Room</span>
+          <input id="q6" type="text" placeholder="Number..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="actions">
+        <button type="button" class="btn-primary" id="copyBtn">Finish &amp; Copy Answers</button>
+        <button type="button" class="btn-secondary" id="downloadBtn">Download Answers (.txt)</button>
+      </div>
+      <div class="status-msg" id="statusMsg">Answers copied! Paste and send them to your teacher in chat.</div>
+      <div class="preview-box" id="previewBox">
+        <textarea id="answerPreview" readonly></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_PLAYS = 2;
+    let playsUsed = 0;
+    let isPlaying = false;
+
+    const audio = document.getElementById("clipAudio");
+    const playBtn = document.getElementById("playBtn");
+    const playsPill = document.getElementById("playsPill");
+    const progressFill = document.getElementById("progressFill");
+    const currentTimeEl = document.getElementById("currentTime");
+    const durationTimeEl = document.getElementById("durationTime");
+    const audioError = document.getElementById("audioError");
+
+    const copyBtn = document.getElementById("copyBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const previewBox = document.getElementById("previewBox");
+    const answerPreview = document.getElementById("answerPreview");
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function updatePlayerUI() {
+      const remaining = MAX_PLAYS - playsUsed;
+      playsPill.textContent = `Plays used: ${playsUsed} / ${MAX_PLAYS}`;
+
+      if (isPlaying) {
+        playBtn.disabled = true;
+        playBtn.textContent = `Playing... (Play ${playsUsed} of ${MAX_PLAYS})`;
+      } else if (remaining <= 0) {
+        playBtn.disabled = true;
+        playBtn.textContent = "No plays remaining (2 / 2 used)";
+        playsPill.classList.add("done");
+      } else {
+        playBtn.disabled = false;
+        playBtn.textContent = playsUsed === 0
+          ? `▶ Play Audio (${remaining} plays left)`
+          : `▶ Play Again (${remaining} play left)`;
+      }
+    }
+
+    audio.addEventListener("loadedmetadata", () => {
+      durationTimeEl.textContent = formatTime(audio.duration);
+      audioError.style.display = "none";
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+      if (audio.duration > 0) {
+        progressFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      isPlaying = false;
+      progressFill.style.width = "100%";
+      updatePlayerUI();
+    });
+
+    audio.addEventListener("error", () => {
+      isPlaying = false;
+      audioError.style.display = "block";
+      updatePlayerUI();
+    });
+
+    playBtn.addEventListener("click", async () => {
+      if (isPlaying || playsUsed >= MAX_PLAYS) return;
+      audioError.style.display = "none";
+      try {
+        audio.currentTime = 0;
+        playsUsed += 1;
+        isPlaying = true;
+        progressFill.style.width = "0%";
+        updatePlayerUI();
+        await audio.play();
+      } catch (err) {
+        playsUsed -= 1;
+        isPlaying = false;
+        audioError.style.display = "block";
+        updatePlayerUI();
+      }
+    });
+
+    function buildAnswerText() {
+      const v = (id) => (document.getElementById(id).value || "").trim() || "(blank)";
+      return [
+        "L002 Listening — Central Youth Club",
+        `Audio plays used: ${playsUsed}/${MAX_PLAYS}`,
+        "",
+        `1. Minimum age (senior group): ${v("q1")}`,
+        `2. Club day this month: ${v("q2")}`,
+        `3. English conversation start time: ${v("q3")}`,
+        `4. Monthly price (school students): $${v("q4")}`,
+        `5. Two things to bring: a ${v("q5a")} and sports ${v("q5b")}`,
+        `6. Registration room: Room ${v("q6")}`
+      ].join("\n");
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      const text = buildAnswerText();
+      answerPreview.value = text;
+      previewBox.style.display = "block";
+
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (_) {}
+      }
+      if (!copied) {
+        answerPreview.focus();
+        answerPreview.select();
+        try { copied = document.execCommand("copy"); } catch (_) {}
+      }
+
+      statusMsg.style.display = "block";
+      statusMsg.textContent = copied
+        ? "Answers copied! Paste and send them to your teacher in chat."
+        : "Tap and copy your answers from the box below, then send them to your teacher.";
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const text = buildAnswerText();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "L002-listening-answers.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    updatePlayerUI();
+  </script>
+</body>
+</html>
