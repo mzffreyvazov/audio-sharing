@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>L003 Listening — Renting a Student Flat</title>
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --surface-soft: #f9faf8;
+      --border: #e3e6e1;
+      --border-strong: #cdd3cb;
+      --text: #1f2421;
+      --muted: #5c6660;
+      --accent: #2d5a4c;
+      --accent-hover: #23473c;
+      --accent-soft: #eaf1ee;
+      --track: #e8ece8;
+      --disabled: #b7c0ba;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 720px;
+      margin: 36px auto 64px;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    header {
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 680;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.02em;
+    }
+    .intro {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 650;
+      margin: 0 0 6px 0;
+    }
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 620;
+      margin: 0 0 10px 0;
+    }
+    .sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 16px 0;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn:disabled {
+      background: var(--disabled);
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: var(--accent);
+    }
+
+    /* Inputs & Note Completion */
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+    .inline-gap {
+      display: inline-block !important;
+      width: 150px !important;
+      max-width: 100%;
+      padding: 5px 10px !important;
+      margin: 2px 4px;
+      vertical-align: middle;
+    }
+    .notes-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+    }
+    .notes-list li {
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+    .notes-list li:first-child { border-top: none; }
+
+    /* Audio Player */
+    .audio-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .audio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .audio-title {
+      font-weight: 620;
+      font-size: 0.98rem;
+    }
+    .bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--track);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+    .status {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Export / Results */
+    .summary-box {
+      width: 100%;
+      min-height: 205px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+      white-space: pre-wrap;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .copy-feedback {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+    .pill {
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.done {
+      background: var(--accent-soft);
+      border-color: #c5dad1;
+      color: var(--accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>L003 — Listening Practice</h1>
+    <p class="intro">Read the notes first, then listen carefully and fill in each gap.</p>
+  </header>
+
+  <section class="card">
+    <h2>Parkview Apartments — Student Flat Inquiry</h2>
+    <p class="sub">Note Completion — write <strong>ONE WORD AND/OR A NUMBER</strong> for each gap.</p>
+
+    <div class="audio-box" data-clip-id="l003_v1_flat" data-src="L003-apartment-listening.wav">
+      <div class="audio-header">
+        <span class="audio-title">Recording — Renting a Student Flat</span>
+        <button type="button" class="btn play-btn">Play</button>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill"></div></div>
+      <div class="status"></div>
+    </div>
+
+    <h3>Student Flat Notes</h3>
+    <ul class="notes-list">
+      <li>Flat location: on <strong>(1)</strong> <input type="text" class="inline-gap" data-field="q1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" /> Street <em>(10 minutes from the university on foot)</em></li>
+      <li>Floor number: <strong>(2)</strong> <input type="text" class="inline-gap" data-field="q2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" /> floor</li>
+      <li>Monthly rent: $<strong>(3)</strong> <input type="text" class="inline-gap" data-field="q3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" /> <em>(includes water and heating)</em></li>
+      <li>Extra monthly cost: electricity and <strong>(4)</strong> <input type="text" class="inline-gap" data-field="q4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" /></li>
+      <li>Furniture included: bed, desk, chair, and a small <strong>(5)</strong> <input type="text" class="inline-gap" data-field="q5" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" /></li>
+      <li>Viewing day: <strong>(6)</strong> <input type="text" class="inline-gap" data-field="q6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" /></li>
+      <li>Viewing time: <strong>(7)</strong> <input type="text" class="inline-gap" data-field="q7" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" /> PM</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Finish &amp; Send to Teacher</h2>
+    <p class="sub">Click <strong>Copy All Answers</strong> below and paste them into our chat (or download the <code>.txt</code> file and send it).</p>
+
+    <div class="stat-pills" id="completion-pills"></div>
+
+    <div class="action-row">
+      <button type="button" class="btn" id="copy-btn">Copy All Answers</button>
+      <button type="button" class="btn btn-secondary" id="download-btn">Download .txt</button>
+      <span class="copy-feedback" id="copy-feedback"></span>
+    </div>
+
+    <textarea id="results-preview" class="summary-box" readonly aria-label="Formatted answers preview"></textarea>
+  </section>
+
+  <script>
+    const MAX_PLAYS = 4;
+    const STATE_KEY = 'l003_listening_v1_answers';
+    const CLIP_STORAGE_KEY = 'listening_plays_l003_v1_flat';
+
+    // Teacher helper: open L003-listening.html?reset=1 to clear saved answers and play count
+    if (new URLSearchParams(window.location.search).get('reset') === '1') {
+      try {
+        localStorage.removeItem(STATE_KEY);
+        localStorage.removeItem(CLIP_STORAGE_KEY);
+      } catch {}
+    }
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {};
+      } catch {
+        return {};
+      }
+    }
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function readPlays(key) {
+      try {
+        const value = parseInt(localStorage.getItem(key) || '0', 10);
+        return Number.isNaN(value) || value < 0 ? 0 : value;
+      } catch {
+        return 0;
+      }
+    }
+
+    function savePlays(key, count) {
+      try {
+        localStorage.setItem(key, String(count));
+      } catch {}
+    }
+
+    function val(key) {
+      const v = (state[key] || '').trim();
+      return v || '(no answer)';
+    }
+
+    function buildResultsText() {
+      const now = new Date();
+      const stamp = now.toISOString().slice(0, 16).replace('T', ' ');
+      const playsUsed = readPlays(CLIP_STORAGE_KEY);
+
+      return [
+        '=== L003 LISTENING — PARKVIEW APARTMENTS ===',
+        `Submitted: ${stamp}`,
+        `Audio plays used: ${playsUsed}/${MAX_PLAYS}`,
+        '',
+        `1. Flat location: ${val('q1')} Street`,
+        `2. Floor number: ${val('q2')} floor`,
+        `3. Monthly rent: $${val('q3')}`,
+        `4. Extra monthly cost: electricity and ${val('q4')}`,
+        `5. Furniture included: bed, desk, chair, and a small ${val('q5')}`,
+        `6. Viewing day: ${val('q6')}`,
+        `7. Viewing time: ${val('q7')} PM`
+      ].join('\n');
+    }
+
+    function refreshResultsPreview() {
+      const fields = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7'];
+      const doneCount = fields.filter((k) => (state[k] || '').trim()).length;
+      const playsUsed = readPlays(CLIP_STORAGE_KEY);
+
+      document.getElementById('completion-pills').innerHTML = [
+        `<span class="pill ${doneCount === fields.length ? 'done' : ''}">Gaps filled: ${doneCount}/${fields.length}</span>`,
+        `<span class="pill ${playsUsed > 0 ? 'done' : ''}">Plays used: ${playsUsed}/${MAX_PLAYS}</span>`
+      ].join('');
+
+      document.getElementById('results-preview').value = buildResultsText();
+    }
+
+    function restoreInputs() {
+      document.querySelectorAll('[data-field]').forEach((el) => {
+        const key = el.dataset.field;
+        if (state[key] !== undefined) el.value = state[key];
+      });
+      refreshResultsPreview();
+    }
+
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.dataset && el.dataset.field) {
+        state[el.dataset.field] = el.value;
+        saveState();
+        refreshResultsPreview();
+      }
+    });
+
+    document.querySelectorAll('.audio-box').forEach((box) => {
+      const src = box.dataset.src;
+      const btn = box.querySelector('.play-btn');
+      const fill = box.querySelector('.bar-fill');
+      const status = box.querySelector('.status');
+
+      const audio = new Audio(src);
+      audio.preload = 'metadata';
+
+      let playsUsed = readPlays(CLIP_STORAGE_KEY);
+      let isPlaying = false;
+      let countedAttempt = false;
+
+      function rollbackAttempt() {
+        if (countedAttempt) {
+          playsUsed = Math.max(0, playsUsed - 1);
+          savePlays(CLIP_STORAGE_KEY, playsUsed);
+          countedAttempt = false;
+        }
+        isPlaying = false;
+      }
+
+      function updateUI(message) {
+        const remaining = Math.max(0, MAX_PLAYS - playsUsed);
+        refreshResultsPreview();
+        if (message) {
+          status.textContent = message;
+          btn.disabled = isPlaying || remaining === 0;
+          if (!isPlaying) btn.textContent = remaining > 0 ? 'Play' : 'Limit Reached';
+          return;
+        }
+        if (isPlaying) {
+          btn.disabled = true;
+          btn.textContent = 'Playing...';
+          status.textContent = `Plays remaining after this listen: ${remaining}`;
+        } else if (remaining > 0) {
+          btn.disabled = false;
+          btn.textContent = 'Play';
+          status.textContent = `Plays remaining: ${remaining} of ${MAX_PLAYS}`;
+        } else {
+          btn.disabled = true;
+          btn.textContent = 'Limit Reached';
+          status.textContent = `0 of ${MAX_PLAYS} plays remaining.`;
+        }
+      }
+
+      audio.addEventListener('timeupdate', () => {
+        if (audio.duration) {
+          fill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+        }
+      });
+
+      audio.addEventListener('playing', () => updateUI());
+
+      audio.addEventListener('ended', () => {
+        countedAttempt = false;
+        isPlaying = false;
+        fill.style.width = '100%';
+        updateUI();
+      });
+
+      audio.addEventListener('error', () => {
+        if (isPlaying) rollbackAttempt();
+        updateUI('Audio failed to load. Check the filename and extension.');
+      });
+
+      btn.addEventListener('click', () => {
+        if (isPlaying || playsUsed >= MAX_PLAYS) return;
+        isPlaying = true;
+        countedAttempt = true;
+        playsUsed += 1;
+        savePlays(CLIP_STORAGE_KEY, playsUsed);
+        fill.style.width = '0%';
+        btn.disabled = true;
+        btn.textContent = 'Loading...';
+        status.textContent = 'Starting audio...';
+
+        if (audio.readyState > 0) audio.currentTime = 0;
+        audio.play().catch(() => {
+          rollbackAttempt();
+          updateUI('Playback was blocked or interrupted. Click Play again.');
+        });
+      });
+
+      updateUI();
+    });
+
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      const text = buildResultsText();
+      const feedback = document.getElementById('copy-feedback');
+      try {
+        await navigator.clipboard.writeText(text);
+        feedback.textContent = 'Copied! Now paste it into the chat.';
+      } catch {
+        const box = document.getElementById('results-preview');
+        box.focus();
+        box.select();
+        document.execCommand('copy');
+        feedback.textContent = 'Copied! Now paste it into the chat.';
+      }
+      setTimeout(() => { feedback.textContent = ''; }, 4000);
+    });
+
+    document.getElementById('download-btn').addEventListener('click', () => {
+      const text = buildResultsText();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `L003-listening-answers-${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    restoreInputs();
+  </script>
+</body>
+</html>
